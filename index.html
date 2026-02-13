@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Modern Dark Gallery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Link Your CSS File -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+      <!-- HERO SECTION -->
+      <section class="hero">
+        <h1>Midnight Gallery</h1>
+        <p class="intro-text">
+          A modern dark-themed responsive photo gallery showcasing immersive
+          visuals with smooth hover animations and a minimal aesthetic.
+        </p>
+      </section>
+
+      <!-- INFO GRID -->
+      <section class="grid-info">
+        <div class="info-card">
+          <h3>Responsive Design</h3>
+          <p>Adapts beautifully to all screen sizes using CSS Grid.</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Modern Aesthetic</h3>
+          <p>Clean typography, smooth animations, and dark theme contrast.</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Interactive Gallery</h3>
+          <p>Hover zoom effects with grayscale transitions.</p>
+        </div>
+      </section>
+
+      <!-- GALLERY GRID -->
+      <section class="gallery-grid">
+        <div class="photo-item">
+          <img
+            src="https://source.unsplash.com/600x800?nature,1"
+            alt="Nature 1"
+          />
+        </div>
+
+        <div class="photo-item">
+          <img
+            src="https://elements-resized.envatousercontent.com/envato-dam-assets-production/EVA/TRX/cb/67/4b/fc/f0/v1_E10/E10DHL7K.jpg?w=800&cf_fit=scale-down&mark-alpha=18&mark=https%3A%2F%2Felements-assets.envato.com%2Fstatic%2Fwatermark4.png&q=85&format=auto&s=53d67d5fc66eb10a6b4d3fa4cee5ee51255a5edbee5550a3f23485fb6566e975"
+            alt="City 2"
+          />
+        </div>
+        <div class="photo-item">
+          <img
+            src="https://elements-resized.envatousercontent.com/envato-dam-assets-production/EVA/TRX/26/35/cc/b6/3f/v1_E10/E108WSWY.jpg?w=800&cf_fit=scale-down&mark-alpha=18&mark=https%3A%2F%2Felements-assets.envato.com%2Fstatic%2Fwatermark4.png&q=85&format=auto&s=1ba4e9d46f8a45f9cc5c495e27b06bf7c0c6fdc8afcc256fa68c1eebc3a45f83"
+            alt="Mountain 3"
+          />
+        </div>
+        <div class="photo-item">
+          <img
+            src="https://elements-resized.envatousercontent.com/envato-dam-assets-production/EVA/TRX/73/61/3f/5a/03/v1_E10/E1075SI8.jpg?w=800&cf_fit=scale-down&mark-alpha=18&mark=https%3A%2F%2Felements-assets.envato.com%2Fstatic%2Fwatermark4.png&q=85&format=auto&s=9c0f307d6a1bf673a7fbd06717004dd0c6f3ebc24bb13e61aacde48e2835c6b9"
+            alt="Forest 4"
+          />
+        </div>
+        <div class="photo-item">
+          <img
+            src="https://elements-resized.envatousercontent.com/envato-dam-assets-production/EVA/TRX/3b/5f/4e/9e/b6/v1_E10/E10I6P1D.jpg?w=800&cf_fit=scale-down&mark-alpha=18&mark=https%3A%2F%2Felements-assets.envato.com%2Fstatic%2Fwatermark4.png&q=85&format=auto&s=3e9a1fff517246c690b1e4a447ab4f8ebe1aef77192bed015d84b2852512d69a"
+            alt="Ocean 5"
+          />
+        </div>
+
+        <div class="photo-item">
+          <img
+            src="https://elements-resized.envatousercontent.com/envato-dam-assets-production/EVA/TRX/c9/6b/12/de/48/v1_E10/E1025WRG.jpg?w=800&cf_fit=scale-down&mark-alpha=18&mark=https%3A%2F%2Felements-assets.envato.com%2Fstatic%2Fwatermark4.png&q=85&format=auto&s=05771c487edbb98717678a193b330b7334bd2bddd82f241b4a3d6a641037197c"
+            alt="Night 6"
+          />
+          <button class="theme-toggle" id="themeToggle">🌙</button>
+          <div class="content-wrap">
+
+        </div>
+      </section>
+
+      <!-- INPUT SECTION -->
+      <div class="container">
+        <h2>Stay Updated</h2>
+        <p>Subscribe to get notified when new photos are added.</p>
+
+        <div class="input-group">
+          <input type="text" placeholder="Enter your email" />
+          <button class="btn">Subscribe</button>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <footer>© 2026 Gee. All rights reserved.</footer>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+      <span class="close-btn" id="closeBtn">&times;</span>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+    </div>
+
+    <!-- OPTIONAL LIGHTBOX SCRIPT -->
+    <script>
+      const images = document.querySelectorAll(".photo-item img");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const closeBtn = document.getElementById("closeBtn");
+
+      images.forEach((img) => {
+        img.addEventListener("click", () => {
+          lightbox.classList.add("active");
+          lightboxImg.src = img.src;
+        });
+      });
+
+      closeBtn.addEventListener("click", () => {
+        lightbox.classList.remove("active");
+      });
+
+      lightbox.addEventListener("click", (e) => {
+        if (e.target !== lightboxImg) {
+          lightbox.classList.remove("active");
+        }
+      });
+    </script>
+  </body>
+</html>

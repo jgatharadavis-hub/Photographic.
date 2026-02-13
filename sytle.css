@@ -1,0 +1,105 @@
+/* =================================
+   THEME SYSTEM
+================================= */
+:root {
+  --bg: #0d0f14;
+  --card: rgba(255, 255, 255, 0.05);
+  --text: #ffffff54;
+  --text-dim: #a0a8b3;
+  --accent: #4da3ff;
+}
+
+body.light-mode {
+  --bg: #f9f4f471;
+  --card: rgba(0, 0, 0, 0.04);
+  --text: #111;
+  --text-dim: #555;
+  --accent: #2563eb;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition:
+    background 0.4s ease,
+    color 0.4s ease;
+  background-color: #1e3a8a; /* rich royal blue */
+  background: linear-gradient(135deg, #1e3a8a, #2563eb, #3b82f6);
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  color: white;
+  background: linear-gradient(-45deg, #0f2027, #1e3a8a, #2563eb, #0f172a);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+  overflow-x: hidden;
+}
+
+/* Animated Gradient */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  position: fixed;
+  top: 25px;
+  right: 25px;
+  background: var(--card);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 1rem;
+  z-index: 2000;
+  transition: 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+}
+
+/* =================================
+   SCROLL REVEAL ANIMATION
+================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Add subtle floating animation */
+.hero h1 {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Premium hover glow */
+.photo-item:hover {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
