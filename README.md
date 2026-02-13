@@ -20,7 +20,6 @@ text
 index.html # Main portfolio structure and content
 style.css # Custom styles and responsive grid layouts
 README.md # Project documentation
-Use code with caution.
 
 🎯 Best Practices Implemented
 As outlined in the portfolio content, this project adheres to:
