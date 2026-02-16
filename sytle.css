@@ -1,40 +1,33 @@
 /* =================================
-   THEME SYSTEM
+   CORE THEME & RESET
 ================================= */
-:root {
-  --bg: #0d0f14;
-  --card: rgba(255, 255, 255, 0.05);
-  --text: #ffffff54;
-  --text-dim: #a0a8b3;
-  --accent: #4da3ff;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-body.light-mode {
-  --bg: #f9f4f471;
-  --card: rgba(0, 0, 0, 0.04);
-  --text: #111;
-  --text-dim: #555;
-  --accent: #2563eb;
+:root {
+  /* Dynamic Blue Palette */
+  --bg-gradient: linear-gradient(-45deg, #0f172a, #1e3a8a, #2563eb, #1e40af);
+  --card-glass: rgba(255, 255, 255, 0.1);
+  --text-main: #ffffff;
+  --text-dim: #cbd5e1;
+  --accent-glow: #60a5fa;
 }
 
 body {
-  background: var(--bg);
-  color: var(--text);
-  transition:
-    background 0.4s ease,
-    color 0.4s ease;
-  background-color: #1e3a8a; /* rich royal blue */
-  background: linear-gradient(135deg, #1e3a8a, #2563eb, #3b82f6);
-  margin: 0;
   font-family: "Inter", sans-serif;
-  color: white;
-  background: linear-gradient(-45deg, #0f2027, #1e3a8a, #2563eb, #0f172a);
+  background: var(--bg-gradient);
   background-size: 400% 400%;
   animation: gradientMove 12s ease infinite;
+  color: var(--text-main);
+  line-height: 1.6;
   overflow-x: hidden;
+  min-height: 100vh;
 }
 
-/* Animated Gradient */
+/* Animated Background */
 @keyframes gradientMove {
   0% {
     background-position: 0% 50%;
@@ -47,59 +40,103 @@ body {
   }
 }
 
-/* Theme Toggle Button */
-.theme-toggle {
-  position: fixed;
-  top: 25px;
-  right: 25px;
-  background: var(--card);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 12px 16px;
-  border-radius: 30px;
-  cursor: pointer;
-  color: var(--accent);
-  font-size: 1rem;
-  z-index: 2000;
-  transition: 0.3s ease;
+/* =================================
+   LAYOUT SECTIONS
+================================= */
+h1,
+h2,
+h3 {
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
-.theme-toggle:hover {
-  transform: scale(1.1);
+/* Info Grid - Glassmorphism Style */
+.grid-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 50px 10%;
+}
+
+.info-card {
+  background: var(--card-glass);
+  backdrop-filter: blur(12px);
+  padding: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  transition: all 0.3s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Gallery - The High-End Fix */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 40px 10%;
+}
+
+.photo-item {
+  height: 450px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.photo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.photo-item:hover img {
+  transform: scale(1.08);
 }
 
 /* =================================
-   SCROLL REVEAL ANIMATION
+   INTERACTIVE ELEMENTS
 ================================= */
-.reveal {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+.input-group {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
 }
 
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
+input[type="text"],
+input[type="email"] {
+  padding: 15px;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 8px 0 0 8px;
+  outline: none;
 }
 
-/* Add subtle floating animation */
-.hero h1 {
-  animation: float 6s ease-in-out infinite;
+.btn {
+  padding: 15px 30px;
+  background: #1e40af;
+  color: white;
+  border: none;
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
 }
 
-@keyframes float {
-  0% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-  100% {
-    transform: translateY(0px);
-  }
+.btn:hover {
+  background: #1d4ed8;
 }
 
-/* Premium hover glow */
-.photo-item:hover {
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+footer {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-dim);
+  font-size: 0.85rem;
 }

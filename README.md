@@ -3,7 +3,7 @@ Photographic Portfolio 📸
 A sleek, responsive web-based portfolio designed to showcase a curated collection of high-impact photography. This project focuses on visual storytelling, technical capability, and a minimalist user experience to attract potential clients and collaborators.
 
 🚀 Live Demo
-(Once hosted, you can add your link here, e.g., on GitHub Pages)
+()
 
 ✨ Key Features
 Curated Gallery: Displays high-quality images with a focus on urban and cinematic aesthetics.
